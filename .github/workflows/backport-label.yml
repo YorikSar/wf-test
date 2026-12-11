@@ -36,7 +36,7 @@ jobs:
             fi
           fi
 
-          gh pr edit --${action}-label="${label}" "$PR_NUMBER"
+          gh pr edit -R YorikSar/wf-test --${action}-label="${label}" "$PR_NUMBER"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.issue.number }}
