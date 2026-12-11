@@ -33,7 +33,7 @@ jobs:
           else
             if [ "${#parts[*]}" -eq 3 ] && [ "${parts[1]}" == "remove" ]; then
               action=remove
-              label="backport nix-darwin-${parts[1]}"
+              label="backport nix-darwin-${parts[2]}"
             else
               echo "Only commands like '/backport 26.11' and '/backport remove 26.11' are supported" | tee "$GITHUB_STEP_SUMMARY" >&2
               exit 1
