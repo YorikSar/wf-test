@@ -25,6 +25,7 @@ jobs:
           read -ra parts <<<"$COMMENT"
           if ! [ "${parts[0]}" = "/backport" ]; then
             echo "Comment doesn't start with /backport" | tee "$GITHUB_STEP_SUMMARY" >&2
+            gh api /repos/${{ github.event.repository.full_name }}/comment/${{ github.event.comment.id }}/reactions -f 'content=-1'
             exit 1
           fi
           if [ "${#parts[*]}" -eq 2 ]; then
@@ -36,11 +37,13 @@ jobs:
               label="backport nix-darwin-${parts[1]}"
             else
               echo "Only commands like '/backport 26.11' and '/backport remove 26.11' are supported" | tee "$GITHUB_STEP_SUMMARY" >&2
+              gh api /repos/${{ github.event.repository.full_name }}/comment/${{ github.event.comment.id }}/reactions -f 'content=-1'
               exit 1
             fi
           fi
 
-          gh pr edit -R YorikSar/wf-test --${action}-label="${label}" "$PR_NUMBER"
+          gh pr edit -R ${{ github.event.repository.full_name }} --${action}-label="${label}" "$PR_NUMBER"
+          gh api /repos/${{ github.event.repository.full_name }}/comment/${{ github.event.comment.id }}/reactions -f 'content=+1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.issue.number }}
