@@ -5,7 +5,6 @@ on:
     types: [created]
 
 permissions:
-  issues: write
   pull-requests: write
 
 jobs:
@@ -21,6 +20,7 @@ jobs:
     steps:
       - run: |
           set -euo pipefail
+          set -x
 
           read -ra parts <<<"$COMMENT"
           if ! [ "${parts[0]}" = "/backport" ]; then
